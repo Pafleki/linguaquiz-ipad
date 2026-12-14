@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LinguaQuiz" />
+  <meta name="theme-color" content="#09090d" />
+  <title>LinguaQuiz — iPad Edition</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Adaptive Sidebar (Expanded >=840px) / Navigation Rail (Medium 600-839px) -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-top-row">
+        <div class="brand" id="brandHome" role="button" tabindex="0" title="Ir al inicio" aria-label="LinguaQuiz Inicio">
+          <div class="brand-logo">LQ</div>
+          <div class="brand-text">
+            <span class="brand-name">LinguaQuiz</span>
+            <span class="brand-sub" data-i18n="brandSub">iPad · Offline</span>
+          </div>
+        </div>
+        <button class="sidebar-collapse-btn" id="btnCollapseSidebar" title="Colapsar barra lateral (Cmd+B)" aria-label="Colapsar barra lateral" aria-expanded="true">
+          <svg class="svg-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-route="dashboard" title="Inicio" aria-label="Inicio">
+          <span class="nav-icon"><svg class="svg-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1V9.5"/></svg></span>
+          <span class="nav-lbl" data-i18n="navHome">Inicio</span>
+        </button>
+        <button class="nav-item" data-route="srs" title="Repaso SRS hoy" aria-label="Repaso SRS hoy">
+          <span class="nav-icon"><svg class="svg-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3a3.5 3.5 0 0 0-3.3 4.6A3.5 3.5 0 0 0 5 14.3 3.5 3.5 0 0 0 9.5 19H12V3z"/><path d="M14.5 3a3.5 3.5 0 0 1 3.3 4.6 3.5 3.5 0 0 1 1.2 6.7A3.5 3.5 0 0 1 14.5 19H12V3z"/></svg></span>
+          <span class="nav-lbl" data-i18n="navSrs">Repaso SRS</span>
+          <span class="badge badge-accent" id="navDueBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-route="library" title="Biblioteca" aria-label="Biblioteca">
+          <span class="nav-icon"><svg class="svg-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16.5"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h6"/><path d="M8 11h4"/></svg></span>
+          <span class="nav-lbl" data-i18n="navLibrary">Biblioteca</span>
+        </button>
+        <button class="nav-item" data-route="listening" title="Listening Examen" aria-label="Listening Examen">
+          <span class="nav-icon"><svg class="svg-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="4" height="6" rx="1.5"/><rect x="18" y="14" width="4" height="6" rx="1.5"/></svg></span>
+          <span class="nav-lbl">Listening</span>
+        </button>
+        <button class="nav-item" data-route="importer" title="Importar Apuntes" aria-label="Importar Apuntes">
+          <span class="nav-icon"><svg class="svg-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+          <span class="nav-lbl" data-i18n="navImport">Importar</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span data-i18n="navExams">EXÁMENES OFICIALES</span>
+        </div>
+        <button class="nav-item" data-route="b2" title="Cambridge B2 First (EN)" aria-label="Cambridge B2 First">
+          <span class="nav-icon"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+          <span class="nav-lbl">Cambridge B2</span>
+          <span class="badge badge-success" style="margin-left:auto">EN</span>
+        </button>
+        <button class="nav-item" data-route="delf" title="DELF B1 (FR)" aria-label="DELF B1">
+          <span class="nav-icon"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+          <span class="nav-lbl">DELF B1</span>
+          <span class="badge badge-warning" style="margin-left:auto">FR</span>
+        </button>
+        <button class="nav-item" data-route="dele" title="DELE C1 (ES)" aria-label="DELE C1">
+          <span class="nav-icon"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+          <span class="nav-lbl">DELE C1</span>
+          <span class="badge badge-danger" style="margin-left:auto">ES</span>
+        </button>
+        <button class="nav-item" data-route="cnavt" title="CNaVT C1 (NL)" aria-label="CNaVT C1">
+          <span class="nav-icon"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+          <span class="nav-lbl">CNaVT C1</span>
+          <span class="badge badge-accent" style="margin-left:auto">NL</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section hide-in-rail">
+        <div class="sidebar-section-header">
+          <span data-i18n="navCreate">CREAR</span>
+        </div>
+        <button class="nav-item" data-route="create-set" title="Nuevo Set" aria-label="Nuevo Set">
+          <span class="nav-icon"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          <span class="nav-lbl" data-i18n="navNewSet">Nuevo Set</span>
+        </button>
+        <button class="nav-item" data-route="create-diagram" title="Nuevo Diagrama" aria-label="Nuevo Diagrama">
+          <span class="nav-icon"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg></span>
+          <span class="nav-lbl" data-i18n="navNewDiagram">Nuevo Diagrama</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section hide-in-rail">
+        <div class="sidebar-section-header">
+          <span data-i18n="navFolders">CARPETAS</span>
+          <button class="icon-btn-xs" id="btnNewFolderSidebar" title="Nueva carpeta" aria-label="Nueva carpeta">+</button>
+        </div>
+        <div class="folder-nav-list" id="sidebarFolders"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" data-route="settings" title="Ajustes y Backup" aria-label="Ajustes y Backup">
+          <span class="nav-icon"><svg class="svg-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+          <span class="nav-lbl" data-i18n="navSettings">Ajustes</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <div class="main-column">
+      <header class="topbar">
+        <button class="btn btn-sm" id="btnNavBack" data-i18n="btnBack" title="Volver atrás" hidden>← Atrás</button>
+        <div class="search-box">
+          <span class="search-icon" style="color:var(--text-dim); display:grid; place-items:center"><svg class="svg-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+          <input type="search" id="globalSearch" placeholder="Buscar sets o palabras..." autocomplete="off" />
+          <button type="button" class="kbd-hint hide-compact" id="btnOpenCmdK" title="Paleta de comandos (Cmd+K)" aria-label="Paleta de comandos">⌘K</button>
+        </div>
+        <div class="topbar-actions">
+          <select class="select topbar-lang-sel" id="uiLangSelect" title="Idioma de la interfaz">
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+            <option value="en">EN</option>
+            <option value="nl">NL</option>
+          </select>
+          <button class="btn btn-sm hide-compact" id="btnLearningLangs" title="Elegir qué idiomas quieres aprender">
+            <svg class="svg-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>
+            <span data-i18n="btnLanguages">Idiomas</span>
+          </button>
+          <button class="icon-btn" id="btnThemeToggle" title="Cambiar tema Oscuro / Claro" aria-label="Cambiar tema"></button>
+          <button class="icon-btn hide-compact" id="btnShortcuts" title="Atajos de teclado (?)" aria-label="Atajos de teclado">
+            <svg class="svg-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h.01M12 13h.01M16 13h.01M7 16h10"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="appMain">
+        <div class="skeleton-stack">
+          <div class="skeleton" style="height:170px; border-radius:18px"></div>
+          <div class="skeleton" style="height:76px; border-radius:12px"></div>
+          <div class="skeleton" style="height:120px; border-radius:12px"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Compact (<600px / iPad Slide Over / iPhone) Liquid Glass Floating Bottom Tab Bar (5 labeled destinations) -->
+  <nav class="bottom-tab-bar" id="bottomTabBar" aria-label="Navegación inferior">
+    <button class="btab active" data-route="dashboard" aria-label="Inicio">
+      <svg class="svg-ico" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1V9.5"/></svg>
+      <span data-i18n="navHome">Inicio</span>
+    </button>
+    <button class="btab" data-route="srs" aria-label="SRS">
+      <svg class="svg-ico" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3a3.5 3.5 0 0 0-3.3 4.6A3.5 3.5 0 0 0 5 14.3 3.5 3.5 0 0 0 9.5 19H12V3z"/><path d="M14.5 3a3.5 3.5 0 0 1 3.3 4.6 3.5 3.5 0 0 1 1.2 6.7A3.5 3.5 0 0 1 14.5 19H12V3z"/></svg>
+      <span>SRS</span>
+    </button>
+    <button class="btab" data-route="listening" aria-label="Listening">
+      <svg class="svg-ico" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="4" height="6" rx="1.5"/><rect x="18" y="14" width="4" height="6" rx="1.5"/></svg>
+      <span>Audio</span>
+    </button>
+    <button class="btab" data-route="library" aria-label="Biblioteca">
+      <svg class="svg-ico" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16.5"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h6"/><path d="M8 11h4"/></svg>
+      <span data-i18n="navLibrary">Sets</span>
+    </button>
+    <button class="btab" id="btabExams" aria-label="Exámenes">
+      <svg class="svg-ico" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+      <span>Exámenes</span>
+    </button>
+  </nav>
+
+  <!-- Modal / iPadOS Bottom Sheet container -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true">
+      <div class="sheet-handle" id="sheetHandle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="icon-btn" id="modalClose" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Cmd+K / Ctrl+K for iPad Magic Keyboard) -->
+  <div class="cmdk-backdrop" id="cmdkBackdrop" hidden>
+    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+      <div class="cmdk-input-row">
+        <span aria-hidden="true">⌘</span>
+        <input type="text" id="cmdkInput" autocomplete="off" spellcheck="false" placeholder="Escribe un comando, examen o nombre de set..." />
+        <span class="kbd-hint">Esc</span>
+      </div>
+      <div class="cmdk-list" id="cmdkList" role="listbox"></div>
+      <div class="cmdk-footer">
+        <span>↑↓ Navegar · ↵ Abrir · Esc Cerrar</span>
+        <span>⌘B Barra lateral · ? Atajos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

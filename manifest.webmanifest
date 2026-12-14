@@ -1,0 +1,16 @@
+{
+  "name": "LinguaQuiz — iPad Edition",
+  "short_name": "LinguaQuiz",
+  "description": "Aprende Inglés (B2), Francés (DELF B1), Español (DELE C1) y Neerlandés (CNaVT C1) gratis y 100% offline en tu iPad.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09090d",
+  "theme_color": "#09090d",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
